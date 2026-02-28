@@ -128,12 +128,13 @@ parser.add_argument("-d", "--descendents", dest="descendents", action="store_tru
 args, remaining = parser.parse_known_args()
 targets = list(remaining)
 if args.ancestors and args.descendents:
-    print("error: can use only one of ancestors or descendents modes")
+    print("error: cannot use ancestors and descendents mode at the same time", file=sys.stderr)
+    sys.exit(1)
 
 graphs = pydot.graph_from_dot_data(sys.stdin.read())
 if not graphs:
-    print("no graph")
-    sys.exit(1)
+    print("error: no graph", file=sys.stderr)
+    sys.exit(2)
 graph = graphs[0]
 
 call_graph = build_call_graph(graph)
